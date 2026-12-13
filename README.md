@@ -1,6 +1,6 @@
-# 小柳的常用 Skills
+# 小柳的常用 Skills 与 Antigravity 插件
 
-这个仓库收录我常用的 Agent Skills：有些组合成完整工作流，有些适合单独使用。工作流说明如何协作与交接；每个 skill 的实际指令只保留在自己的 `SKILL.md` 中。
+这个仓库收录我常用的 Agent Skills 与 Antigravity 插件：部分 Skill 组合成完整工作流，部分适合单独使用；需要同时打包规则、Skill 与脚本的能力以 Antigravity 插件形式维护。工作流说明如何协作与交接；每个 skill 的实际指令只保留在自己的 `SKILL.md` 中。
 
 ## 工作流
 
@@ -18,17 +18,34 @@
 
 工作流里的 skill 也可以单独调用；它们的介绍放在相应工作流页面，避免根目录清单越来越难读。
 
+## Antigravity 插件
+
+| 插件 | 用途 |
+|---|---|
+| [neon-codex-workflow](plugins/neon-codex-workflow/README.md) | Gemini 4 Neon + Codex（`gpt-6.1-sol ultra`）分级协作插件，覆盖 T0–T3 定级、双方案对撞、后端派活与无熔断逻辑审查闭环，Codex 不可用时自动降级至只读 Antigravity Carbon High。 |
+
+在本地安装 [Antigravity CLI (`agy`)](https://antigravity.google/docs/getting-started) 后，可直接按子目录 URL 安装插件：
+
+```sh
+agy plugin install https://github.com/RoversCode/xiaoliu-skills/tree/main/plugins/neon-codex-workflow
+```
+
+前置要求、环境变量覆盖与开关方式见 [neon-codex-workflow 说明](plugins/neon-codex-workflow/README.md)。
+
 ## 仓库结构
 
 ```text
 README.md                         仓库介绍与目录
 workflows/<workflow>/README.md    一条工作流的组成、顺序与交接约定
 skills/<skill-name>/SKILL.md      可独立安装和调用的 Agent Skill
+plugins/<plugin-name>/plugin.json 打包 rules / skills / scripts 的 Antigravity 插件
 ```
 
-一个 skill 只在 `skills/` 中维护一份。工作流通过链接引用它，因此同一个 skill 将来也能参与多条工作流，无需复制文件。新增工作流时，在 `workflows/` 中写说明并把它加入上面的清单；新增独立 skill 时，把它加入“独立 Skills”清单。
+一个独立 skill 只在 `skills/` 中维护一份。工作流通过链接引用它，因此同一个 skill 将来也能参与多条工作流，无需复制文件。新增工作流时，在 `workflows/` 中写说明并把它加入上面的清单；新增独立 skill 时，把它加入“独立 Skills”清单；新增 Antigravity 插件时，放在 `plugins/` 下并加入“Antigravity 插件”清单。
 
 ## 命令安装
+
+> `plugins/` 下的 Antigravity 插件请使用上文的 `agy plugin install` 安装，以完整加载规则与脚本；下方命令用于安装 `skills/` 中的独立 Skill 与工作流。
 
 先安装 [Node.js](https://nodejs.org/)（当前 Skills CLI 要求 22.20.0 或以上，包含 npm / npx）和 [Git](https://git-scm.com/)。使用 [Skills CLI](https://github.com/vercel-labs/skills) 直接从本仓库安装；首次运行时，npx 可能询问是否下载该工具。
 
@@ -71,6 +88,8 @@ npx skills add RoversCode/xiaoliu-skills --list
 ```sh
 python3 -m unittest discover -s tests -v
 bash -n skills/neat-freak/scripts/audit-inventory.sh
+bash -n plugins/neon-codex-workflow/skills/neon-codex-collab/scripts/*.sh
+agy plugin validate --strict plugins/neon-codex-workflow
 ```
 
 技能正文的流程变化还需用对应用户场景检查：明确的小修改、只读审查、跨会话恢复、部分问题待答、复用验证和已有清理授权。格式与脚本检查不能单独证明这些决策正确；只调整措辞或链接时，核对受影响内容即可。

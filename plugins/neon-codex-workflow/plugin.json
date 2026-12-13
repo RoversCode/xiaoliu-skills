@@ -1,0 +1,26 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "neon-codex-workflow",
+  "displayName": "Neon + Codex Collaboration",
+  "version": "1.1.0",
+  "description": "Tiered multi-model workflow where Gemini 4 Neon coordinates, verifies, and arbitrates while Codex (gpt-6.1-sol ultra) handles independent plan critique, delegated backend modules, and strict logic review, automatically falling back to Antigravity Gemini 4 Carbon (High) in read-only mode when Codex is unavailable.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "按 T3 双方案模式设计这个模块，汇总你和独立审查后端的方案供我拍板",
+    "把这部分核心后端逻辑定好接口与验收标准，派给 Codex 实现并验收",
+    "对当前改动发起逻辑审查（Codex 不可用时自动降级 Carbon High），逐条核实并修复直至无阻断问题"
+  ],
+  "author": {
+    "name": "RoversCode",
+    "url": "https://github.com/RoversCode"
+  },
+  "homepage": "https://github.com/RoversCode/xiaoliu-skills/tree/main/plugins/neon-codex-workflow",
+  "repository": "https://github.com/RoversCode/xiaoliu-skills",
+  "keywords": [
+    "codex",
+    "code-review",
+    "multi-model",
+    "workflow",
+    "fallback"
+  ]
+}
